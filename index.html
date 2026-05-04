@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADM Construction — Christchurch, Canterbury NZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#0D1117;--s1:#131A22;--s2:#1C2535;--red:#E63946;--rlt:#FF6B6B;--bord:rgba(230,57,70,.22);--bdim:rgba(230,57,70,.09);--text:#F2EEE8;--body:rgba(215,205,193,.73);--muted:rgba(152,142,132,.52)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--dk);color:var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+
+/* NAV — full width, no inner max-width wrapper */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0;display:flex;align-items:center;justify-content:space-between;transition:background .3s}
+nav.scrolled{background:rgba(13,17,23,.95);backdrop-filter:blur(18px);border-bottom:1px solid rgba(230,57,70,.12)}
+.nav-logo{padding:1.1rem 0 1.1rem 1rem;font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:900;color:var(--text);letter-spacing:-.01em;white-space:nowrap;line-height:1}
+.nav-logo span{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:2.2rem;padding-right:1rem}
+.nav-links{display:flex;align-items:center;gap:2.2rem;list-style:none}
+.nav-links a{font-size:.83rem;font-weight:500;color:var(--body);letter-spacing:.03em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.mob-cta-item{display:none}
+.nav-cta{padding:.54rem 1.35rem;background:var(--red);color:#fff;border-radius:6px;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.04em;transition:background .2s,transform .15s;white-space:nowrap}
+.nav-cta:hover{background:var(--rlt) !important;transform:translateY(-1px)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:1.1rem 1rem 1.1rem 0;background:none;border:none}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;filter:brightness(.32)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(130deg,rgba(13,17,23,.92) 0%,rgba(13,17,23,.42) 100%)}
+.hero-content{position:relative;z-index:1;max-width:720px;padding:9rem 5% 5rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:1.6rem;padding:.44rem 1rem;border:1px solid var(--bord);border-radius:50px;background:var(--bdim)}
+.hero-badge::before{content:'';display:block;width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2.9rem,6.5vw,5.2rem);font-weight:900;line-height:1.01;letter-spacing:-.03em;color:var(--text);margin-bottom:1.5rem}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-sub{font-size:1.06rem;line-height:1.77;color:var(--body);margin-bottom:2.6rem;max-width:560px}
+.hero-actions{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2.2rem;background:var(--red);color:#fff;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;transition:background .2s,transform .2s,box-shadow .2s}
+.btn-primary:hover{background:var(--rlt);transform:translateY(-2px);box-shadow:0 8px 26px rgba(230,57,70,.3)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.45rem;padding:.95rem 1.8rem;border:1px solid rgba(242,238,232,.22);color:var(--body);border-radius:8px;font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:600;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--red);color:var(--text)}
+
+/* TRUST STRIP */
+.trust{border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);padding:2.8rem 5%}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:4rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.75rem}
+.trust-icon{width:40px;height:40px;background:var(--bdim);border:1px solid var(--bord);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--red);flex-shrink:0}
+.trust-text strong{display:block;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:800;color:var(--text)}
+.trust-text span{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.trust-div{width:1px;height:42px;background:rgba(255,255,255,.07)}
+
+/* SECTIONS */
+section{padding:6.5rem 5%}
+.section-eye{font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:.9rem;display:inline-flex;align-items:center;gap:.5rem}
+.section-eye::before{content:'';display:block;width:20px;height:1px;background:var(--red)}
+.section-h{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:900;letter-spacing:-.03em;color:var(--text);line-height:1.06}
+.section-h em{font-style:normal;color:var(--red)}
+.section-sub{font-size:.95rem;color:var(--body);line-height:1.78;margin-top:.75rem}
+
+/* SERVICES */
+.services{background:var(--s1)}
+.services-inner{max-width:1120px;margin:0 auto}
+.services-head{text-align:center;margin-bottom:3.5rem}
+.services-head .section-eye{justify-content:center}
+.services-head .section-sub{max-width:500px;margin:.7rem auto 0;text-align:center}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc-card{background:var(--dk);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.9rem;transition:border-color .25s,transform .25s}
+.svc-card:hover{border-color:var(--bord);transform:translateY(-3px)}
+.svc-icon{width:46px;height:46px;background:var(--bdim);border:1px solid var(--bord);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;color:var(--red)}
+.svc-card h3{font-family:'Outfit',sans-serif;font-size:1.02rem;font-weight:800;color:var(--text);margin-bottom:.5rem}
+.svc-card p{font-size:.84rem;color:var(--body);line-height:1.7}
+
+/* ABOUT */
+.about-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center}
+.about-text .section-sub{max-width:490px;margin-bottom:1.8rem}
+.cred-row{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:.4rem}
+.cred{display:flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border:1px solid var(--bord);border-radius:50px;background:var(--bdim);font-size:.75rem;font-weight:600;color:var(--body);letter-spacing:.04em;white-space:nowrap}
+.cred svg{color:var(--red);flex-shrink:0}
+.about-img{position:relative;border-radius:16px;overflow:hidden;height:460px}
+.about-img::after{content:'';position:absolute;inset:0;border:1px solid rgba(230,57,70,.1);border-radius:16px;pointer-events:none}
+
+/* GALLERY */
+.gallery{background:var(--s1)}
+.gallery-inner{max-width:1120px;margin:0 auto}
+.gallery-head{text-align:center;margin-bottom:3rem}
+.gallery-head .section-eye{justify-content:center}
+.gallery-head .section-sub{max-width:480px;margin:.7rem auto 0;text-align:center}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.g-item{border-radius:13px;overflow:hidden;height:265px;position:relative;background:var(--s2)}
+.g-item img{transition:transform .55s}
+.g-item:hover img{transform:scale(1.06)}
+.g-item:first-child{grid-column:1/3;height:350px}
+
+/* REVIEWS */
+.reviews-inner{max-width:1120px;margin:0 auto}
+.reviews-head{text-align:center;margin-bottom:2.5rem}
+.reviews-head .section-eye{justify-content:center}
+.reviews-head .section-sub{max-width:440px;margin:.7rem auto 0;text-align:center}
+.rating-hero{display:flex;flex-direction:column;align-items:center;margin-bottom:2.8rem}
+.rating-num{font-family:'Outfit',sans-serif;font-size:3.8rem;font-weight:900;color:var(--text);line-height:1}
+.rating-stars{color:#f59e0b;font-size:1.5rem;letter-spacing:.1em;margin:.4rem 0}
+.rating-label{font-size:.74rem;color:var(--muted);letter-spacing:.06em}
+.r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.r-card{background:var(--s1);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.9rem}
+.r-stars{color:#f59e0b;font-size:.95rem;letter-spacing:.07em;margin-bottom:.95rem}
+.r-text{font-size:.87rem;color:var(--body);line-height:1.74;margin-bottom:1.2rem;font-style:italic}
+.r-name{font-size:.78rem;font-weight:700;color:var(--text);letter-spacing:.04em}
+.r-role{font-size:.72rem;color:var(--muted);margin-top:.18rem}
+
+/* CONTACT */
+.contact{background:var(--s1)}
+.contact-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:5.5rem;align-items:start}
+.contact-info .section-sub{max-width:380px;margin-bottom:2.5rem}
+.c-list{display:flex;flex-direction:column;gap:1.2rem}
+.c-item{display:flex;align-items:flex-start;gap:.9rem}
+.c-icon{width:40px;height:40px;background:var(--bdim);border:1px solid var(--bord);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--red);flex-shrink:0}
+.c-label{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.22rem}
+.c-val{font-size:.9rem;color:var(--text)}
+.c-val a{color:var(--text);transition:color .2s}
+.c-val a:hover{color:var(--red)}
+.contact-form form{display:flex;flex-direction:column;gap:.9rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.contact-form label{display:block;font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.38rem}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:.76rem 1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.contact-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23988272' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(152,142,132,.3)}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:rgba(230,57,70,.45)}
+.contact-form select option{background:var(--s2)}
+.contact-form textarea{resize:vertical;min-height:130px}
+.form-btn{padding:1rem;background:var(--red);color:#fff;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.92rem;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:background .2s,transform .15s}
+.form-btn:hover{background:var(--rlt);transform:translateY(-1px)}
+.form-note{font-size:.73rem;color:var(--muted);text-align:center}
+.form-success{display:none;text-align:center;padding:3rem 0}
+.form-success .suc-icon{font-size:3.2rem;margin-bottom:.8rem}
+.form-success h3{font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:800;color:var(--text);margin-bottom:.5rem}
+.form-success p{font-size:.9rem;color:var(--body);line-height:1.72}
+
+/* FOOTER */
+footer{background:#080d12;border-top:1px solid rgba(255,255,255,.06);padding:3rem 5%}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.footer-logo{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:900;color:var(--text)}
+.footer-logo span{color:var(--red)}
+.footer-links{display:flex;gap:1.8rem;list-style:none;flex-wrap:wrap}
+.footer-links a{font-size:.78rem;color:var(--muted);transition:color .2s}
+.footer-links a:hover{color:var(--red)}
+.footer-copy{font-size:.72rem;color:var(--muted)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.13s}
+.reveal-delay-2{transition-delay:.26s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .about-inner,.contact-inner{grid-template-columns:1fr;gap:3rem}
+  .about-img{height:340px;order:-1}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .r-grid{grid-template-columns:1fr 1fr}
+  .trust-inner{gap:2.2rem}
+  .trust-div{display:none}
+}
+@media(max-width:640px){
+  .nav-right{display:none}
+  .nav-toggle{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--dk);padding:5rem 2rem 2rem;gap:1.4rem;z-index:99}
+  .nav-links.open a{font-size:1.2rem;color:var(--text)}
+  .mob-cta-item{display:block;margin-top:.5rem}
+  .mob-cta-item a{color:var(--red) !important;font-weight:700 !important;font-size:1.1rem !important}
+  .hero-content{padding:8rem 1.5rem 4rem}
+  .hero h1{font-size:2.8rem}
+  section{padding:4.5rem 1.5rem}
+  .trust{padding:2.5rem 1.5rem}
+  .gallery{padding:4.5rem 1.5rem}
+  .contact{padding:4.5rem 1.5rem}
+  .svc-grid{grid-template-columns:1fr}
+  .r-grid{grid-template-columns:1fr}
+  footer{padding:2.5rem 1.5rem}
+}
+@media(max-width:480px){
+  .f-row{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .g-grid{grid-template-columns:1fr}
+  .g-item:first-child{grid-column:auto;height:220px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="nav-logo">ADM <span>Construction</span></a>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="mob-cta-item"><a href="#contact">Get a Quote →</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Christchurch &amp; Canterbury</div>
+    <h1>From Foundation<br>to <em>Finish.</em></h1>
+    <p class="hero-sub">ADM Construction delivers expert building, renovation, and finishing services across Christchurch. From the first pour to the final coat of paint — we manage every stage so you don't have to.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a Free Quote →</a>
+      <a href="#services" class="btn-ghost">What We Do</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="trust-text">
+        <strong>5-Star Rated</strong>
+        <span>Google verified</span>
+      </div>
+    </div>
+    <div class="trust-div"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="trust-text">
+        <strong>Full Builds</strong>
+        <span>New builds &amp; renovations</span>
+      </div>
+    </div>
+    <div class="trust-div"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="trust-text">
+        <strong>Project Managed</strong>
+        <span>End-to-end oversight</span>
+      </div>
+    </div>
+    <div class="trust-div"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="trust-text">
+        <strong>Christchurch Based</strong>
+        <span>Canterbury owned &amp; operated</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-head reveal">
+      <div class="section-eye">What We Do</div>
+      <h2 class="section-h">Built for Every <em>Stage</em></h2>
+      <p class="section-sub">From the ground up to the finishing touches — ADM handles every part of your project with care and expertise.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>New Builds</h3>
+        <p>Full residential new builds from foundation to completion. We manage the entire process so you can focus on the excitement, not the stress.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Renovations &amp; Extensions</h3>
+        <p>Transform your existing home with a bespoke renovation or extension. We integrate seamlessly with your current structure for a result that looks and feels right.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-2">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Project Management</h3>
+        <p>We coordinate every contractor, timeline, and budget so your project runs smoothly from day one. No surprises, no gaps — just results.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>Painting &amp; Decorating</h3>
+        <p>Interior and exterior painting and decorating to the highest standard. Clean lines, durable finishes, and colour consultations to make every space shine.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Design Direction</h3>
+        <p>Not sure where to start? We help you visualise the end result — materials, layout, and finishes chosen to suit your lifestyle and your budget.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-2">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Commercial Construction</h3>
+        <p>Fitouts, office builds, and commercial renovations across Christchurch. On-time delivery and minimal disruption to your business operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="section-eye">About ADM</div>
+      <h2 class="section-h">Canterbury Built,<br><em>Canterbury Proud</em></h2>
+      <p class="section-sub">ADM Construction is a Christchurch-based building and project management company delivering quality residential and commercial construction across Canterbury. Led by Michelle, the ADM team brings a hands-on approach to every project — from managing subcontractors and timelines to coordinating design and ensuring the final finish is exactly right.</p>
+      <p class="section-sub" style="margin-top:.85rem">We believe building should be straightforward. That means clear communication, honest pricing, and a team you can actually trust to show up and get it done.</p>
+      <div class="cred-row">
+        <div class="cred">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          Residential &amp; Commercial
+        </div>
+        <div class="cred">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          Canterbury Owned &amp; Operated
+        </div>
+        <div class="cred">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          Fully Insured
+        </div>
+      </div>
+    </div>
+    <div class="about-img reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80" alt="ADM Construction project management Christchurch">
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-head reveal">
+      <div class="section-eye">Our Work</div>
+      <h2 class="section-h">Built with <em>Pride</em></h2>
+      <p class="section-sub">Recent builds, renovations, and finishing projects across Christchurch and Canterbury.</p>
+    </div>
+    <div class="g-grid">
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80" alt="New build exterior — ADM Construction Christchurch">
+      </div>
+      <div class="g-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80" alt="Interior painting and decorating">
+      </div>
+      <div class="g-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80" alt="Kitchen renovation Christchurch">
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80" alt="Interior living area renovation">
+      </div>
+      <div class="g-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80" alt="Modern interior design and finish">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-head reveal">
+      <div class="section-eye">Google Reviews</div>
+      <h2 class="section-h">What Our <em>Clients</em> Say</h2>
+      <p class="section-sub">Trusted by homeowners and businesses across Christchurch.</p>
+    </div>
+    <div class="rating-hero reveal">
+      <div class="rating-num">5.0</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-label">Google Rating · Christchurch, Canterbury</div>
+    </div>
+    <div class="r-grid">
+      <div class="r-card reveal">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"Michelle and the ADM team were brilliant from start to finish. Our renovation came in on budget and the workmanship is exceptional. We've already recommended them to three neighbours."</p>
+        <div class="r-name">Sarah K.</div>
+        <div class="r-role">Homeowner, Christchurch</div>
+      </div>
+      <div class="r-card reveal reveal-delay-1">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"ADM handled our full new build project management and the coordination was seamless. Every trade showed up on time and Michelle kept us updated throughout. Couldn't be happier."</p>
+        <div class="r-name">Tom &amp; Jenny B.</div>
+        <div class="r-role">New Build, Canterbury</div>
+      </div>
+      <div class="r-card reveal reveal-delay-2">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"The painting and finishing work on our commercial fitout was outstanding — clean, precise, and done ahead of schedule. ADM are our go-to for all building projects from here on."</p>
+        <div class="r-name">Craig M.</div>
+        <div class="r-role">Commercial Fitout, Christchurch</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.8rem" class="reveal">
+      <a href="review.html" class="btn-primary" style="display:inline-flex">Leave a Review →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-eye">Get in Touch</div>
+      <h2 class="section-h">Start Your <em>Project</em></h2>
+      <p class="section-sub">Fill in the form and Michelle will get back to you within 24 hours with a free, no-obligation quote.</p>
+      <div class="c-list">
+        <div class="c-item">
+          <div class="c-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Phone</div>
+            <div class="c-val"><a href="tel:+6434206222">+64 3 420 6222</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val"><a href="mailto:michelle@admconstruction.co.nz">michelle@admconstruction.co.nz</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Location</div>
+            <div class="c-val">Christchurch, Canterbury, NZ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-1">
+      <div id="formWrap">
+        <form action="https://api.staticforms.xyz/submit" method="post" onsubmit="handleSubmit(event)">
+          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6">
+          <input type="hidden" name="subject" value="New Enquiry — ADM Construction">
+          <input type="hidden" name="replyTo" value="@">
+          <input type="text" name="honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <div class="f-row">
+            <div>
+              <label>First Name</label>
+              <input type="text" name="firstName" placeholder="Jane" required>
+            </div>
+            <div>
+              <label>Last Name</label>
+              <input type="text" name="lastName" placeholder="Smith">
+            </div>
+          </div>
+          <div class="f-row">
+            <div>
+              <label>Email</label>
+              <input type="email" name="email" placeholder="jane@example.com" required>
+            </div>
+            <div>
+              <label>Phone</label>
+              <input type="tel" name="phone" placeholder="021 000 0000">
+            </div>
+          </div>
+          <label>Project Type</label>
+          <select name="service" required>
+            <option value="" disabled selected>Select a project type</option>
+            <option>New Build</option>
+            <option>Renovation or Extension</option>
+            <option>Painting &amp; Decorating</option>
+            <option>Project Management</option>
+            <option>Commercial Construction</option>
+            <option>Design Direction</option>
+            <option>Other / Not Sure Yet</option>
+          </select>
+          <label>Tell Us About Your Project</label>
+          <textarea name="message" placeholder="Describe your project, timeline, or any questions you have…" required></textarea>
+          <button type="submit" class="form-btn" id="submitBtn">Send Enquiry →</button>
+          <p class="form-note">We'll get back to you within 24 hours.</p>
+        </form>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="suc-icon">✅</div>
+        <h3>Enquiry Sent</h3>
+        <p>Thanks — Michelle will be in touch within 24 hours to discuss your project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">ADM <span>Construction</span></span>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="review.html">Leave a Review</a></li>
+    </ul>
+    <span class="footer-copy">© 2025 ADM Construction · Christchurch, NZ</span>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Sending…'; btn.disabled = true;
+  try {
+    const res = await fetch('https://api.staticforms.xyz/submit', { method: 'POST', body: new FormData(e.target) });
+    const json = await res.json();
+    if(json.success){
+      document.getElementById('formWrap').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    } else { throw new Error(); }
+  } catch {
+    btn.textContent = 'Error — try again';
+    btn.style.background = '#c0392b';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
